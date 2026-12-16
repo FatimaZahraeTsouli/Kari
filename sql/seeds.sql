@@ -32,8 +32,8 @@
 INSERT INTO reservation
 (ref, ref_carnet, immatriculation, date_debut, date_fin, prix_jour_centimes, caution_centimes, statut, note)
    VALUES
-    ('R001', 'C01', '48213-A-6', '2026-09-05', '2026-09-08', 25000, 200000, 'terminee', NULL),
-    ('R002', 'C05', '62458-A-6', '2026-09-10', '2026-09-20', 60000, 500000, 'terminee', 'vacances'),
+    ('R001', 'C01', '48213-A-6', '2026-09-05', '2026-09-08', '25000', '200000', 'terminee', NULL),
+    ('R002', 'C05', '62458-A-6', '2026-09-10', '2026-09-20', '60000', '500000', 'terminee', 'vacances'),
     ('R003', 'C02', '51877-B-6', '2026-09-12', '2026-09-14', '30000', '150000', 'terminee', NULL),
     ('R004', 'C07', '55901-B-6', '2026-09-18', '2026-09-25', '45000', '300000', 'terminee', NULL),
     ('R005', 'C03', '37129-D-6', '2026-09-28', '2026-10-01', '28000', '0', 'terminee', 'client connu, sans caution'),
@@ -56,7 +56,7 @@ INSERT INTO reservation
     ('R022', 'C02', '48213-A-6', '2027-01-15', '2027-01-17', '25000', '200000', 'confirmee', NULL),
     ('R023', 'C01', '62458-A-6', '2026-11-20', '2026-11-24', '60000', '400000', 'terminee', 'recopie deux fois ?'),
     ('R024', 'C06', '60342-A-6', '2026-12-15', '2026-12-17', '35000', '200000', 'confirmee', '208 deja sortie ?!'),
-    ('R025', 'C08', '51877-B-6', '2026-11-09', '2026-11-12', 30000, 150000, 'annulee', 'dates a verifier');
+    ('R025', 'C08', '51877-B-6', '2026-11-09', '2026-11-12', '30000', '150000', 'annulee', 'dates a verifier');
 
 
     INSERT INTO paiement
@@ -82,4 +82,17 @@ VALUES
 ('P018', 'R012', '2026-11-30', '40000', 'especes');
 
 
+
+INSERT INTO entretien
+    (ref, immatriculation, type, date_prevue, date_realisee, cout_centimes, details)
+    VALUES
+    ('E01', '48213-A-6', 'vidange', '2026-09-20', '2026-09-20', '45000', '46000 km'),
+    ('E02', '37129-D-6', 'pneus', '2026-10-05', '2026-10-06', '180000', 'Michelin x4'),
+    ('E03', '62458-A-6', 'revision', '2026-10-28', '2026-10-29', '120000', NULL),
+    ('E04', '55901-B-6', 'freins', '2026-11-05', '2026-11-05', '65000', 'plaquettes AV'),
+    ('E05', '51877-B-6', 'vidange', '2026-11-18', '2026-11-18', '40000', NULL),
+    ('E06', '60342-A-6', 'controle technique', '2026-12-28', NULL, '30000', NULL),
+    ('E07', '37129-D-6', 'courroie distribution', '2027-01-08', NULL,'250000', 'urgent avant 80000 km'),
+    ('E08', '48213-A-6', 'vidange', '2027-01-02', NULL, '45000', NULL),
+    ('E09', '62458-A-6', 'revision', '2027-03-15', NULL, '120000', NULL),
 

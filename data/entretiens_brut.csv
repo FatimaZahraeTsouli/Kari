@@ -1,4 +1,4 @@
-ref;immatriculation;type;date_prevue;date_realisee;cout_centimes;detail
+ref;immatriculation;type;date_prevue;date_realisee;cout_centimes;details
 E01;48213-A-6;vidange;2026-09-20;2026-09-20;45000;46000 km
 E02;37129-D-6;pneus;2026-10-05;2026-10-06;180000;Michelin x4
 E03;62458-A-6;revision;2026-10-28;2026-10-29;120000;
