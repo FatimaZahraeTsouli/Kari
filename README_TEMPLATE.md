@@ -48,9 +48,10 @@ mysql -u root -p kari < sql/queries.sql
 ### Relations et cardinalités
 
 | Relation | Cardinalité | Clé étrangère |
-|---|---|---|
-| client → réservation | 1:N | |
-| | | |
+| client → réservation | 1:N | reservation.ref_carnet |
+| vehicule → reservation | 1:N | reservation.immatriculation |
+reservation → paiement | 1:N | paiement.ref_reservation |
+vehicule → entretien | 1:N | entretien.immatriculation |
 
 ### ERD
 
@@ -60,9 +61,18 @@ mysql -u root -p kari < sql/queries.sql
 
 ## 4. Choix de modélisation (au moins 3, justifiés)
 
-1. **Choix :** … **Pourquoi :** …
-2. **Choix :** … **Pourquoi :** …
-3. **Choix :** … **Pourquoi :** …
+1- Choix : Utiliser ref_carnet comme clé primaire de la table clients.
+
+1- Pourquoi : Chaque client possède une référence unique permettant de l'identifier sans dépendre de son nom ou de son numéro de téléphone.
+
+2- Choix : Utiliser la table reservation comme table associative entre clients et vehicule.
+
+2- Pourquoi : Un client peut réserver plusieurs véhicules et un véhicule peut être réservé par plusieurs clients au fil du temps. La table reservation permet de gérer cette relation N:N et de stocker les informations propres à chaque réservation.
+
+3- Choix : Séparer les paiements et les entretiens dans deux tables distinctes.
+
+3- Pourquoi : Cette séparation permet de mieux organiser les informations financières et le suivi de maintenance des véhicules, tout en évitant de mélanger des données de nature différente.
+
 
 ## 5. Contraintes d'intégrité
 
