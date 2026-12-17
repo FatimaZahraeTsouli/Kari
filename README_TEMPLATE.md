@@ -94,3 +94,19 @@ SGBD choisi : *MySQL x.x / PostgreSQL x.x*
 ## 10. Captures
 
 *Résultats de requêtes, messages d'erreur, ERD.*
+
+<!-- ERD  -->
+
+![ERD](docs/ERD.png.png)
+
+<!-- 1er requete -->
+![requete](docs/1er%20requete.png)
+
+<!-- 2eme requete -->
+![requete](docs/2eme.requete.png)
+
+<!-- 3eme requete -->
+![requete](docs/3eme.requete.png)
+
+<!-- 4eme requete -->
+![requete](docs/4eme%20requete.png)
