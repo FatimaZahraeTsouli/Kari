@@ -33,3 +33,20 @@
     from paiement
     group by month(date_paiement)
     order by mois;
+
+
+-- 4) clients sans réservation avec LEFT JOIN ;
+
+ select
+    c.ref_carnet,
+    c.nom,
+    c.prenom,
+    c.telephone
+    from clients c
+    left join reservation r
+    on c.ref_carnet = r.ref_carnet
+    where r.ref is null;
+
+
+
+    
