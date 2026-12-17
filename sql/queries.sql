@@ -47,8 +47,11 @@
     on c.ref_carnet = r.ref_carnet
     where r.ref is null;
 
+-- 5) véhicules dont le prix_jour dépasse la moyenne;
 
-
-
-
+select * 
+    from vehicule 
+    where prix_jour> (
+    select avg(prix_jour)
+    from vehicule);
 

@@ -110,3 +110,6 @@ SGBD choisi : *MySQL x.x / PostgreSQL x.x*
 
 <!-- 4eme requete -->
 ![requete](docs/4eme%20requete.png)
+
+<!-- 5eme requete -->
+![requete](docs/5eme.requette.png)
