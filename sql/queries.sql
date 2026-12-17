@@ -8,3 +8,18 @@
     and date_debut <= curdate()
     and date_fin >= curdate()
     and statut!= 'annulee');
+
+
+-- 2) réservations d'un client avec modèle et immatriculation
+
+ select
+    r.ref,
+    r.ref_carnet,
+    v.modele,
+    v.immatriculation,
+    r.date_debut,
+    r.date_fin
+    from reservation r
+    join vehicule v
+    on v.immatriculation = r.immatriculation
+    where ref_carnet = 'C01';
