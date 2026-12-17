@@ -10,7 +10,7 @@
     and statut!= 'annulee');
 
 
--- 2) réservations d'un client avec modèle et immatriculation
+-- 2) réservations d'un client avec modèle et immatriculation ;
 
  select
     r.ref,
@@ -23,3 +23,13 @@
     join vehicule v
     on v.immatriculation = r.immatriculation
     where ref_carnet = 'C01';
+
+
+-- chiffre d'affaires par mois ;
+
+ select
+    month(date_paiement) as mois,
+    sum(montant) as chiffre_affaires
+    from paiement
+    group by month(date_paiement)
+    order by mois;
