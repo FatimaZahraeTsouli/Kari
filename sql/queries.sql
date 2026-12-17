@@ -55,3 +55,9 @@ select *
     select avg(prix_jour)
     from vehicule);
 
+-- 6) réservations par statut avec GROUP BY ;
+
+ select statut,
+    count(*) as nompbres_reservations
+    from reservation
+    group by statut;
