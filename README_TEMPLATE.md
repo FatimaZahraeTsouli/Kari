@@ -1,29 +1,49 @@
 # Kraya — base de données de location de voitures
 
-> Brief 12 · Sprint 4 · *Prénom Nom* · *date de rendu*
+> Brief 12 · Sprint 4 · *Fatima Zahrae Tsouli* · *17-12-2026*
 
 ## 1. Présentation
 
-*En 3 lignes : le besoin de Kraya et ce que contient ce dépôt.*
+Kraya est un projet de conception et de réalisation d'une base de données relationnelle pour une agence de location de voitures située à Nador.
+
+L'objectif est de centraliser la gestion des clients, des véhicules, des réservations, des paiements et des entretiens afin d'améliorer le suivi des opérations et de garantir la cohérence des données.
 
 ## 2. Installation
 
-SGBD choisi : *MySQL x.x / PostgreSQL x.x*
+SGBD choisi : *MySQL 8.0.46*
 
 ```bash
-# commandes pour créer la base puis exécuter les scripts
-# ex. mysql -u root -p < schema.sql
-#     mysql -u root -p kraya < seed.sql
-#     mysql -u root -p kraya < queries.sql
-```
+## Prérequis
+
+MySQL Server 8.0.46
+
+MySQL Client
+
+## Création de la base de données
+
+Ouvrir PowerShell dans le dossier du projet et exécuter :
+
+mysql -u root -p < sql/schema.sql
+
+Importation des données
+
+mysql -u root -p kari < sql/seed.sql
+
+Exécution des requêtes
+
+mysql -u root -p kari < sql/queries.sql
 
 ## 3. Modélisation
 
 ### Entités et attributs
 
 | Entité | Attributs principaux | Clé primaire |
-|---|---|---|
-| | | |
+|clients |ref_carnet, nom, prenom, telephone, email, ville, date_permis, source, remarque|ref_carnet|
+|vehicule |immatriculation, marque, modele, annee, carburant, couleur, prix_jour_centimes, kilometrage|immatriculation|
+|reservation |ref, ref_carnet, immatriculation, date_debut, date_fin, prix_jour_centimes, caution_centimes, statut, note|ref|
+|paiement |ref, ref_reservation, date_paiement, montant_centimes, mode|ref|
+|entretien |ref, immatriculation, type, date_prevue, date_realisee, cout_centimes, detail|refù|
+
 
 ### Relations et cardinalités
 

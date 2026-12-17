@@ -61,3 +61,5 @@ select *
     count(*) as nompbres_reservations
     from reservation
     group by statut;
+
+--  7) clients ayant plus de 2 réservations avec HAVING;
