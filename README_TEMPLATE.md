@@ -33,7 +33,7 @@ Exécution des requêtes
 
 mysql -u root -p kari < sql/queries.sql
 
-## 3. Modélisation
+## 3. Modélisation 
 
 ### Entités et attributs
 
@@ -50,8 +50,8 @@ mysql -u root -p kari < sql/queries.sql
 | Relation | Cardinalité | Clé étrangère |
 | client → réservation | 1:N | reservation.ref_carnet |
 | vehicule → reservation | 1:N | reservation.immatriculation |
-reservation → paiement | 1:N | paiement.ref_reservation |
-vehicule → entretien | 1:N | entretien.immatriculation |
+| reservation → paiement | 1:N | paiement.ref_reservation |
+| vehicule → entretien | 1:N | entretien.immatriculation |
 
 ### ERD
 
@@ -76,52 +76,51 @@ vehicule → entretien | 1:N | entretien.immatriculation |
 
 ## 5. Contraintes d'intégrité
 
-| Table | Contrainte | Type (PK, FK, NOT NULL, UNIQUE, DEFAULT, CHECK) | Règle de gestion |
-|---|---|---|---|
-| | | | RG-… |
 
-**Suppression d'un véhicule référencé :** *refusée ou en cascade ? Quelle règle, pourquoi ?*
+| Table | Contrainte | Type | Règle de gestion |
+| clients | ref_carnet | PK | RG-01 : Chaque client possède une référence unique. |
+| clients | nom, prenom, telephone | NOT NULL | RG-02 : Les informations essentielles du client sont obligatoires. |
+| clients | email | UNIQUE | RG-03 : Deux clients ne peuvent pas avoir la même adresse e-mail. |
+| vehicule | immatriculation | PK | RG-04 : Chaque véhicule est identifié par une immatriculation unique. |
+| vehicule | marque, modele, annee, prix_jour_centimes, kilometrage | NOT NULL | RG-05 : Les informations essentielles du véhicule sont obligatoires. |
+| reservation | ref | PK | RG-06 : Chaque réservation possède une référence unique. |
+| reservation | ref_carnet, immatriculation | FK | RG-07 : Chaque réservation doit être associée à un client et à un véhicule existants. |
+| reservation | date_debut, date_fin, statut| NOT NULL | RG-08 : Les informations essentielles d'une réservation sont obligatoires. |
+| reservation | caution_centimes, prix_jour_centimes, | NOT NULL | RG-08 : Les informations essentielles d'une réservation sont obligatoires. |
+| reservation | date_fin > date_debut | CHECK | RG-09 : La date de fin doit être postérieure à la date de début. |
+| paiement | ref | PK | RG-10 : Chaque paiement possède une référence unique. |
+| paiement | ref_reservation | FK | RG-11 : Chaque paiement doit être associé à une réservation existante. |
+| paiement | date_paiement, montant_centimes, mode | NOT NULL | RG-12 : Les informations essentielles du paiement sont obligatoires. |
+| entretien | ref | PK | RG-13 : Chaque entretien possède une référence unique. |
+| entretien | immatriculation | FK | RG-14 : Chaque entretien doit être associé à un véhicule existant. |
+| entretien | type, date_prevue, cout_centimes | NOT NULL | RG-15 : Les informations essentielles de l'entretien sont obligatoires. |
 
 ## 6. Nettoyage des données brutes
 
 | Fichier | Anomalie repérée | Décision (corrigée / écartée) | Justification |
-|---|---|---|---|
-| | | | |
+|clients_brut.csv|Doublon potentiel : C03b correspond au client C03 après suppression des espaces dans le numéro de téléphone.|Écartée : suppression de l'enregistrement C03b.|Éviter les doublons et conserver un seul enregistrement par client.|
 
-## 7. Jeu d'essai
 
-| Table | Nombre de lignes |
-|---|---|
-| client | |
-| vehicule | |
-| reservation | |
-| paiement | |
-| entretien | |
-
-**Tests d'erreur provoqués :**
-- Insertion d'une immatriculation en double → *message d'erreur obtenu + capture*
-- Suppression d'une ligne référencée → *comportement obtenu + capture*
-
-## 8. Requêtes métier
+## 7. Requêtes métier
 
 | N° | Question métier | Notions SQL utilisées |
 |---|---|---|
-| 1 | Véhicules disponibles aujourd'hui | |
-| 2 | Réservations d'un client (modèle, immatriculation) | |
-| 3 | Chiffre d'affaires par mois | |
-| 4 | Clients sans réservation | LEFT JOIN |
-| 5 | Véhicules au-dessus du prix moyen | |
-| 6 | Réservations par statut | GROUP BY |
+| 1 | Véhicules disponibles aujourd'hui | WHERE, NOT EXISTS, conditions sur les dates |
+| 2 | Réservations d'un client (modèle, immatriculation) | INNER JOIN, WHERE |
+| 3 | Chiffre d'affaires par mois | SUM(), GROUP BY |
+| 4 | Clients sans réservation | LEFT JOIN  IS NULL |
+| 5 | Véhicules au-dessus du prix moyen | Sous-requête, AVG(), WHERE |
+| 6 | Réservations par statut | GROUP BY COUNT() |
 | 7 | Clients avec plus de 2 réservations | HAVING |
 | 8 | Total encaissé par véhicule | |
 | 9 | Entretiens prévus dans 30 jours | |
 | 10 | Top 3 des véhicules les plus loués | LIMIT |
 
-## 9. Difficultés rencontrées
+## 8. Difficultés rencontrées
 
 *Problème → recherche effectuée → solution.*
 
-## 10. Captures
+## 9. Captures
 
 *Résultats de requêtes, messages d'erreur, ERD.*
 
